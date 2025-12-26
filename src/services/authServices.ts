@@ -29,7 +29,6 @@ const registro = async (credentials: RegistroRequest): Promise<AuthResponse> => 
 * =====================================================
 */
 const login = async (credentials: LoginRequest): Promise<AuthResponse> => {
-    console.log("AuthService.login llamado", credentials);
     const {data} = await axios.post(`${API_URL}/login`, credentials);
 
     const user: User = {

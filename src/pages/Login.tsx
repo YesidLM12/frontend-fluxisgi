@@ -1,35 +1,39 @@
 import "../styles/login.css";
 import {useState} from "react";
-import { authServices} from "../services/authServices.ts";
+import {authServices} from "../services/authServices.ts";
+import {useNavigate} from "react-router-dom";
 
 const Login = () => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
+    const navigate = useNavigate();
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setLoading(true);
-        console.log("Submit ejecutado");
 
         try {
-            await  authServices.login({email, password});
+            const response = await authServices.login({email, password});
+            // Guardar token
+            localStorage.setItem("token", response.token);
+            // Redireccionar
+            navigate("/dashboard");
 
-            // navigate ("/dashboard");
-        }catch {
+        } catch {
             setError("Credenciales incorrectas");
-        }finally {
+        } finally {
             setLoading(false);
         }
     };
 
     return (
-        <div className="container-fluid login">
-            <h1>SGI</h1>
-            <form onSubmit={handleSubmit} className="container-mt5">
-                <h5>Iniciar Sesión</h5>
+        <div className="login align-items-center d-flex justify-content-center">
+            <form onSubmit={handleSubmit} className="container form-container">
 
+                <h1 className="text-center">SGI</h1>
+                <h5 className="text-center">Iniciar Sesión</h5>
                 <div className="mb-3">
                     <label htmlFor="inputEmail" className="form-label">Correo Electronico</label>
                     <input
@@ -42,7 +46,6 @@ const Login = () => {
                         aria-describedby="emailHelp"
                         placeholder="E-mail"
                         required/>
-                    <div id="emailHelp" className="form-text">No compartas tú email con nadie más.</div>
                 </div>
                 <div className="mb-3">
                     <label htmlFor="InputPassword" className="form-label">Password</label>
@@ -58,11 +61,11 @@ const Login = () => {
                         required/>
                 </div>
 
-                {error && <p className="text-danger">{error}</p>}
 
-                <button type="submit" className="btn btn-primary w-100" disabled={loading}>
+                <button type="submit" className="btn btn-dark" disabled={loading}>
                     {loading ? "Ingresando..." : "Iniciar Sesión"}
                 </button>
+                {error && <p className="text-danger text-center">{error}</p>}
             </form>
 
         </div>

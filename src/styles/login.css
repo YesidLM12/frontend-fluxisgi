@@ -1,7 +1,36 @@
+:root {
+ --negro: #1e202c;
+ --purpura: #60519b;
+ --negro-claro: #31323e;
+ --claro: #bfc0d1;
+}
+
 .login{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
+     height: 100dvh;
+     background-color: var(--purpura);
+}
+
+.form-container{
+     display: flex;
+     flex-direction: column;
+     justify-content: center;
+     padding: 50px 15px;
+     width: 50%;
+     border-radius: 10px;
+     background-color: white;
+     box-shadow: 6px 6px 15px var(--negro);
+}
+
+/*responsive mobile*/
+@media (max-width: 480px) {
+ .form-container{
+  width: 80%;
+ }
+}
+
+/*responsive desktop*/
+@media (min-width: 1024px){
+ .form-container{
+  width: 25%;
+ }
 }

@@ -1,12 +1,14 @@
+import {Route, Routes } from "react-router-dom";
 import Login from "./pages/Login.tsx";
 
 
 const FluxSgiapp = () => {
 
     return (
-        <div>
-            <Login/>
-        </div>
+        <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route path={"/registro"}  />
+        </Routes>
     );
 };
 
