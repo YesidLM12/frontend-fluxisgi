@@ -29,8 +29,8 @@ const Login = () => {
     };
 
     return (
-        <div className="login align-items-center d-flex justify-content-center">
-            <form onSubmit={handleSubmit} className="container form-container">
+        <div className="login align-items-center d-flex justify-content-center vh-100">
+            <form onSubmit={handleSubmit} className=" form-container">
 
                 <h1 className="text-center">SGI</h1>
                 <h5 className="text-center">Iniciar Sesión</h5>
@@ -69,6 +69,7 @@ const Login = () => {
             </form>
 
         </div>
+
     );
 };
 

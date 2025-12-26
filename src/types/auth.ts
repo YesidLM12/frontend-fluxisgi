@@ -20,5 +20,5 @@ export interface RegistroRequest {
     email: string;
     password: string;
     username: string;
-    rol?: string;
+    rol: string;
 }

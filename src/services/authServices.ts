@@ -8,9 +8,7 @@ const API_URL = "http://localhost:8080/api/auth";
 * ====================================================*/
 
 const registro = async (credentials: RegistroRequest): Promise<AuthResponse> => {
-    console.log("AutService.register",credentials);
-
-    const { data } = await axios.post<AuthResponse>(`{API_URL}/register`, credentials);
+    const {data} = await axios.post<AuthResponse>(`${API_URL}/registro`, credentials);
 
     const user: User = {
         id: data.userId,
@@ -32,7 +30,7 @@ const login = async (credentials: LoginRequest): Promise<AuthResponse> => {
     const {data} = await axios.post(`${API_URL}/login`, credentials);
 
     const user: User = {
-        id:data.userId,
+        id: data.userId,
         email: data.email,
         rol: data.rol,
     };

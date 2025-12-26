@@ -5,11 +5,6 @@
  --claro: #bfc0d1;
 }
 
-.login{
-     height: 100dvh;
-     background-color: var(--purpura);
-}
-
 .form-container{
      display: flex;
      flex-direction: column;
